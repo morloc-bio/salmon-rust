@@ -1,0 +1,18 @@
+--' Rust implementation of the salmon module
+module salmon-rust (*)
+
+import salmon
+import bio-rust
+
+record Rust => SalmonIndexOpts = "SalmonIndexOpts"
+record Rust => SalmonIndex = "SalmonIndexHandle"
+record Rust => MappingSummary = "SalmonMappingSummary"
+
+source Rust from "salmon.rs"
+  ( "salmon_build_index" as buildSalmonIndex
+  , "salmon_load_index" as loadSalmonIndex
+  , "salmon_map_pairs" as mapPairs
+  , "salmon_map_reads" as mapReads
+  , "salmon_mapping_summary" as mappingSummary
+  , "salmon_merge_mapping_summary" as mergeMappingSummary
+  )

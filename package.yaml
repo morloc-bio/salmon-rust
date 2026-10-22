@@ -1,0 +1,17 @@
+name: salmon-rust
+version: 0.1.0
+homepage: null
+synopsis: salmon selective alignment in process, from the salmon 2.7.0 Rust crates
+description: Builds and loads salmon indices and maps read pairs to transcripts with the genome as decoys, using salmon-index and salmon-map 2.7.0 with salmon's command-line defaults.
+category: bioinformatics
+license: GPL-3.0
+author: "Zebulun Arendsee"
+maintainer: "z@morloc.io"
+github: null
+bug-reports: null
+rust-deps:
+  flate2: "1"
+  salmon-index: "=2.7.0"
+  salmon-map: "=2.7.0"
+  salmon-core: "=2.7.0"
+  piscem-rs: "=0.10.0"
