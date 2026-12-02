@@ -1,8 +1,8 @@
 --' Rust implementation of the salmon module
 module salmon-rust (*)
 
-import salmon
-import bio-rust
+import bio/salmon
+import bio/bio-rust
 
 record Rust => SalmonIndexOpts = "SalmonIndexOpts"
 record Rust => SalmonIndex = "SalmonIndexHandle"

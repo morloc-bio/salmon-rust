@@ -143,7 +143,9 @@ fn salmon_hits(placements: &[salmon_map::ScoredMapping]) -> Vec<BioTxHit> {
         .iter()
         .map(|m| BioTxHit {
             tx: m.tid as i64,
-            pos: m.ref_pos as i64,
+            // salmon-map's ref_pos is a single read's 5' end, its right end when
+            // reverse; TxHit.pos is the leftmost base.
+            pos: if m.status == salmon_core::MateStatus::SingleEnd { m.r1_pos as i64 } else { m.ref_pos as i64 },
             fwd: m.is_fw,
             fragLen: if m.status == salmon_core::MateStatus::PairedEndPaired { m.fragment_len as i64 } else { 0 },
             mates: match m.status {
@@ -158,7 +160,7 @@ fn salmon_hits(placements: &[salmon_map::ScoredMapping]) -> Vec<BioTxHit> {
         .collect()
 }
 
-fn salmon_map_chunk(idx: &'static salmon_index::SalmonIndex, cfg: &salmon_map::MapConfig, xs: &[(BioFastqEntry, BioFastqEntry)]) -> Vec<BioFragHits> {
+fn salmon_map_chunk(idx: &'static salmon_index::SalmonIndex, cfg: &salmon_map::MapConfig, xs: &[(BioSeqRead, BioSeqRead)]) -> Vec<BioFragHits> {
     let mut hs = piscem_rs::mapping::hit_searcher::HitSearcher::new(idx.inner());
     let mut scratch = salmon_map::MapScratch::default();
     let mut placements = Vec::new();
@@ -174,11 +176,11 @@ fn salmon_map_chunk(idx: &'static salmon_index::SalmonIndex, cfg: &salmon_map::M
     out
 }
 
-pub fn salmon_map_pairs(h: &SalmonIndexHandle, xs: &Vec<(BioFastqEntry, BioFastqEntry)>) -> Vec<BioFragHits> {
+pub fn salmon_map_pairs(h: &SalmonIndexHandle, xs: &Vec<(BioSeqRead, BioSeqRead)>) -> Vec<BioFragHits> {
     salmon_map_chunk(salmon_get(&h.dir), &salmon_map_config(), xs)
 }
 
-fn salmon_map_reads_chunk(idx: &'static salmon_index::SalmonIndex, cfg: &salmon_map::MapConfig, xs: &[BioFastqEntry]) -> Vec<BioFragHits> {
+fn salmon_map_reads_chunk(idx: &'static salmon_index::SalmonIndex, cfg: &salmon_map::MapConfig, xs: &[BioSeqRead]) -> Vec<BioFragHits> {
     let mut hs = piscem_rs::mapping::hit_searcher::HitSearcher::new(idx.inner());
     let mut scratch = salmon_map::MapScratch::default();
     let mut placements = Vec::new();
@@ -194,7 +196,7 @@ fn salmon_map_reads_chunk(idx: &'static salmon_index::SalmonIndex, cfg: &salmon_
     out
 }
 
-pub fn salmon_map_reads(h: &SalmonIndexHandle, xs: &Vec<BioFastqEntry>) -> Vec<BioFragHits> {
+pub fn salmon_map_reads(h: &SalmonIndexHandle, xs: &Vec<BioSeqRead>) -> Vec<BioFragHits> {
     salmon_map_reads_chunk(salmon_get(&h.dir), &salmon_map_config(), xs)
 }
 

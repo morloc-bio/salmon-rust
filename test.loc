@@ -1,5 +1,6 @@
 --' The salmon test suite against salmon-rust
 module test-salmon-rust (test)
 
-import salmon.test (test)
-import salmon-rust
+import bio/salmon.test (test)
+import bio/salmon-rust
+import bio/convert-rust

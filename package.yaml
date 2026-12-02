@@ -1,4 +1,5 @@
 name: salmon-rust
+library: bio
 version: 0.1.0
 homepage: null
 synopsis: salmon selective alignment in process, from the salmon 2.7.0 Rust crates
